@@ -1,0 +1,38 @@
+--- documentserver-update-securelink.orig	2026-11-29 01:38:03.799090000 -0400
++++ documentserver-update-securelink	2026-11-29 12:20:55.333897000 -0400
+@@ -11,7 +11,7 @@
+ 		-s | --secure_link_secret )
+ 			if [ "$2" != "" ]; then
+ 				SECURE_LINK_SECRET=$2
+-				
++				shift
+ 			fi
+ 			
+ 		;;
+@@ -19,7 +19,7 @@
+ 		-r | --restart )
+ 			if [ "$2" = "true" ] || [ "$2" = "false" ]; then
+ 				RESTART_CONDITION=$2
+-				
++				shift
+ 			fi
+ 			
+ 		;;
+@@ -34,7 +34,7 @@
+ 			done
+ 		;;
+
+-		-h | --help )
++		-? | -h | --help )
+ 			echo "  Usage $0 [PARAMETER] [[PARAMETER], ...]"
+ 			echo "    Parameters:"
+ 			echo "      -s, --secure_link_secret               setting for secret string "
+@@ -45,7 +45,7 @@
+ 		;;
+
+ 	esac
+-	
++	shift
+ done
+
+ SECURE_LINK_SECRET=${SECURE_LINK_SECRET:-$(LC_ALL=C tr -dc A-Za-z0-9 </dev/urandom | head -c 20)}

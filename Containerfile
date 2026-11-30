@@ -62,29 +62,29 @@ ENV COMPANY_NAME=$COMPANY_NAME \
     DS_PLUGIN_INSTALLATION=false \
     DS_DOCKER_INSTALLATION=true
 
-COPY patch-documentserver-update-securelink.sh.diff /usr/local/bin
-COPY patch-documentserver-pluginsmanager.sh.diff /usr/local/bin
-COPY patch-documentserver-flush-cache.sh.diff /usr/local/bin
+COPY patch-documentserver-update-securelink.diff /usr/local/bin
+COPY patch-documentserver-pluginsmanager.diff /usr/local/bin
+COPY patch-documentserver-flush-cache.diff /usr/local/bin
 
 RUN set -xe; \
     \
     cd /usr/local/bin; \
     \
-    patch < patch-documentserver-update-securelink.sh.diff; \
-    patch < patch-documentserver-pluginsmanager.sh.diff; \
-    patch < patch-documentserver-flush-cache.sh.diff; \
+    patch < patch-documentserver-update-securelink.diff; \
+    patch < patch-documentserver-pluginsmanager.diff; \
+    patch < patch-documentserver-flush-cache.diff; \
     \
-    rm -f documentserver-update-securelink.sh.orig; \
-    rm -f documentserver-pluginsmanager.sh.orig; \
-    rm -f documentserver-flush-cache.sh.orig; \
+    rm -f documentserver-update-securelink.orig; \
+    rm -f documentserver-pluginsmanager.orig; \
+    rm -f documentserver-flush-cache.orig; \
     \
-    chmod 555 documentserver-update-securelink.sh; \
-    chmod 555 documentserver-pluginsmanager.sh; \
-    chmod 555 documentserver-flush-cache.sh
+    chmod 555 documentserver-update-securelink; \
+    chmod 555 documentserver-pluginsmanager; \
+    chmod 555 documentserver-flush-cache
 
 COPY nginx.conf /usr/local/etc/nginx/nginx.conf
 
-COPY documentserver-letsencrypt.sh /usr/local/bin
+COPY documentserver-letsencrypt /usr/local/bin
 
 VOLUME /var/log/onlyoffice /var/db/onlyoffice /usr/local/www/onlyoffice/Data
 ENTRYPOINT ["/run-document-server.sh"]
